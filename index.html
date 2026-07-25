@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Atividade de Biologia - 1º Semestre | 3ª Série EM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #1a7f37 0%, #0d5a26 100%);
+            font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .main-container { max-width: 1100px; margin: 0 auto; }
+
+        .activity-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0c3d1a 0%, #196b34 100%);
+            padding: 30px 35px;
+            color: white;
+        }
+
+        .school-name {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: rgba(255,255,255,0.15);
+            padding: 18px 22px;
+            border-radius: 20px;
+            align-items: flex-end;
+        }
+
+        .info-field.field-nome   { flex: 1 1 260px; min-width: 200px; }
+        .info-field.field-numero { flex: 0 0 70px; width: 70px; }
+        .info-field.field-serie  { flex: 0 0 150px; width: 150px; }
+        .info-field.field-data   { flex: 0 0 150px; width: 150px; }
+
+        .info-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .info-field label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.85;
+            white-space: nowrap;
+        }
+
+        .info-field input, .info-field select {
+            background: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+            font-family: inherit;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .info-field.field-numero input,
+        .info-field.field-data input { text-align: center; }
+
+        .info-field input[readonly] {
+            background: #eef2ff;
+            color: #3730a3;
+        }
+
+        .activity-title {
+            font-family: 'Nunito', sans-serif;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .content { padding: 30px 35px; background: #f8fafc; }
+
+        .question-card {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 32px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            border: 1px solid #e2e8f0;
+            transition: box-shadow 0.2s;
+        }
+
+        .question-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.11); }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 24px 24px 12px;
+            flex-wrap: wrap;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #0c3d1a, #196b34);
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .question-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0c3d1a;
+            background: #d1fae5;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .question-body { padding: 0 24px 24px; }
+
+        .question-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 20px;
+            background: #f1f5f9;
+            padding: 18px 22px;
+            border-radius: 16px;
+            border-left: 6px solid #196b34;
+        }
+
+        .alternatives-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .alternative-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 14px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .alternative-item:hover { background: #eff6ff; border-color: #93c5fd; transform: translateX(5px); }
+
+        .alternative-item.selected {
+            background: #1e7a45;
+            border-color: #0c3d1a;
+            transform: translateY(1px);
+        }
+
+        .alternative-item.selected .alternative-text { color: white; }
+
+        .alternative-item input[type="radio"] {
+            margin-top: 3px; width: 18px; height: 18px;
+            cursor: pointer; accent-color: #1e7a45; flex-shrink: 0;
+        }
+
+        .alternative-text { font-size: 0.95rem; font-weight: 600; color: #1e293b; line-height: 1.4; flex: 1; }
+
+        .submit-area { margin-top: 40px; text-align: center; padding: 20px 0 10px; }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #1e7a45, #0c3d1a);
+            border: none; padding: 18px 56px;
+            font-size: 1.2rem; font-family: 'Nunito', sans-serif;
+            font-weight: 800; color: white; border-radius: 60px;
+            cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 6px 14px rgba(30,122,69,0.3);
+        }
+
+        .btn-submit:hover { transform: scale(0.98); box-shadow: 0 4px 10px rgba(30,122,69,0.4); }
+        .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        .status-message { margin-top: 20px; padding: 14px 20px; border-radius: 16px; font-weight: 600; display: none; }
+        .status-success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; display: block; }
+        .status-error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; display: block; }
+
+        .loading-spinner {
+            display: inline-block; width: 18px; height: 18px;
+            border: 2px solid white; border-top-color: transparent;
+            border-radius: 50%; animation: spin 0.6s linear infinite;
+            margin-left: 10px; vertical-align: middle;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .footer {
+            background: #f1f5f9; padding: 20px 35px; text-align: center;
+            font-size: 0.75rem; color: #64748b; border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .content { padding: 16px; }
+            .question-body { padding: 0 16px 20px; }
+            .question-header { padding: 20px 16px 10px; }
+            .alternative-item { padding: 12px 16px; border-radius: 40px; }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="activity-card">
+        <div class="header">
+            <div class="school-name">E.E. PROFª WANDA MASCAGNI DE SÁ</div>
+            <div class="info-grid">
+                <div class="info-field field-nome">
+                    <label>👤 ALUNO(A)</label>
+                    <select id="alunoSelect">
+                        <option value="">-- Selecione o aluno --</option>
+                    </select>
+                </div>
+                <div class="info-field field-numero">
+                    <label>📌 Nº</label>
+                    <input type="text" id="numeroChamada" readonly placeholder="—">
+                </div>
+                <div class="info-field field-serie">
+                    <label>🏫 SÉRIE</label>
+                    <input type="text" id="serieInput" readonly placeholder="Automático">
+                </div>
+                <div class="info-field field-data">
+                    <label>📅 DATA</label>
+                    <input type="date" id="dataAtividade">
+                </div>
+            </div>
+            <div class="activity-title">🧬 ATIVIDADE DE BIOLOGIA 🧬<br>
+                <span style="font-size:1rem;font-weight:700;">1º SEMESTRE | 3ª SÉRIE — ENSINO MÉDIO</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="questionsContainer"></div>
+            <div class="submit-area">
+                <button class="btn-submit" id="enviarBtn">📤 ENVIAR RESPOSTAS</button>
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            🧬 Biologia — Currículo Paulista | Ecologia: Relações Ecológicas, Fluxo de Energia, Ciclos Biogeoquímicos, Sucessão Ecológica e Biomas
+        </div>
+    </div>
+</div>
+
+<script>
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw1PX9pcYLuJAPh2czKZpVvlJNvwEUDpr_U4rL_pSReC_YV_e0LHmxgh2s8URcrRxk9/exec';
+const SCHOOL_CODE = 'WMS3EMBIO1S';
+
+const alunosData = [
+    { nome: "EVELYN LUANE DE SENA ALVES", numero: 1, serie: "3ª Série EM" },
+    { nome: "GABRIEL RONDINI DA SILVA", numero: 2, serie: "3ª Série EM" },
+    { nome: "GUSTAVO HENRIQUE FIGUEREDO CARVALHO", numero: 3, serie: "3ª Série EM" },
+    { nome: "JOAO MARCOS DANTAS DA SILVA", numero: 4, serie: "3ª Série EM" },
+    { nome: "MIGUEL DE OLIVEIRA AQUINO", numero: 5, serie: "3ª Série EM" },
+    { nome: "PEDRO HENRIQUE FAGUNDES DE LIMA", numero: 6, serie: "3ª Série EM" },
+    { nome: "PEDRO MIGUEL ALMEIDA DO NASCIMENTO", numero: 7, serie: "3ª Série EM" },
+    { nome: "WILLIAN ROBERTO DUARTE", numero: 8, serie: "3ª Série EM" },
+    { nome: "YGOR BRYAN SILVA OLIVEIRA", numero: 9, serie: "3ª Série EM" },
+    { nome: "DIOGO GUSTAVO DA SILVA MONZONI", numero: 10, serie: "3ª Série EM" },
+    { nome: "ANA JÚLLIA LIMA CLAUDIO", numero: 11, serie: "3ª Série EM" },
+    { nome: "AYSHILLA PEREIRA DOS SANTOS", numero: 12, serie: "3ª Série EM" },
+    { nome: "HYAGO SANTOS XAVIER", numero: 13, serie: "3ª Série EM" },
+    { nome: "JULIA DARRIBA CESTARI", numero: 14, serie: "3ª Série EM" },
+    { nome: "JULIANA CRISTINA ARAUJO OLIVEIRA", numero: 15, serie: "3ª Série EM" },
+    { nome: "KAUANY COSTA HELUANY", numero: 16, serie: "3ª Série EM" },
+    { nome: "LUDIMILA NEVES DA SILVA", numero: 17, serie: "3ª Série EM" },
+    { nome: "MATHEUS CRISTHOFER OLIVEIRA DE SOUZA RAMOS", numero: 18, serie: "3ª Série EM" },
+    { nome: "PABLO HENRIQUE DA PAIXÃO TEIXEIRA", numero: 19, serie: "3ª Série EM" },
+    { nome: "YAGO COLDI BELI AZEVEDO DA SILVA", numero: 20, serie: "3ª Série EM" },
+    { nome: "JOÃO VITOR TOMAZ CLEMENTE", numero: 21, serie: "3ª Série EM" },
+    { nome: "JOÃO MANOEL DO NASCIMENTO MENEZES", numero: 23, serie: "3ª Série EM" },
+    { nome: "IAGO FELIPE SANDRIN BERTIN", numero: 24, serie: "3ª Série EM" },
+    { nome: "ANDRE FRANCESCHINI SOARES", numero: 25, serie: "3ª Série EM" },
+    { nome: "ANA JULIA ROCHA DE JESUS", numero: 27, serie: "3ª Série EM" },
+    { nome: "JULIA DE CASTRO CARDOSO", numero: 28, serie: "3ª Série EM" },
+    { nome: "MANUELA TELES DE OLIVEIRA", numero: 29, serie: "3ª Série EM" },
+    { nome: "RAISSA VITORIA LENARES SANTOS", numero: 30, serie: "3ª Série EM" },
+    { nome: "BRENO APARECIDO DE SOUSA NASCIMENTO", numero: 32, serie: "3ª Série EM" },
+    { nome: "YASMIN CABRAL KELER DOMINGUES", numero: 34, serie: "3ª Série EM" },
+    { nome: "MARIA CLARA COSTA MARTINS", numero: 35, serie: "3ª Série EM" },
+    { nome: "JOAO VICTOR DE CARVALHO SANTOS", numero: 36, serie: "3ª Série EM" },
+    { nome: "MYLLENA CARDOZO FERREIRA", numero: 37, serie: "3ª Série EM" },
+    { nome: "LUDMILA SILVA FELICIANO", numero: 38, serie: "3ª Série EM" },
+    { nome: "LEONARDO RIKELME NUNES", numero: 40, serie: "3ª Série EM" },
+    { nome: "ANNA BEATRIZ SANTOS DE JESUS", numero: 41, serie: "3ª Série EM" },
+    { nome: "GABRIEL FELIPO DE MORAIS", numero: 42, serie: "3ª Série EM" },
+    { nome: "MIKAELLI PARMEGIANI MATHIAS", numero: 43, serie: "3ª Série EM" }
+];
+
+const alunosOrdenados = [...alunosData].sort((a, b) => a.nome.localeCompare(b.nome));
+const alunoMap = new Map();
+alunosOrdenados.forEach(a => alunoMap.set(a.nome, a));
+
+const alunoSelect = document.getElementById('alunoSelect');
+alunosOrdenados.forEach(aluno => {
+    const option = document.createElement('option');
+    option.value = aluno.nome;
+    option.textContent = aluno.nome;
+    alunoSelect.appendChild(option);
+});
+
+function preencherDadosAluno() {
+    const nome = alunoSelect.value;
+    if (nome && alunoMap.has(nome)) {
+        const dados = alunoMap.get(nome);
+        document.getElementById('numeroChamada').value = dados.numero;
+        document.getElementById('serieInput').value = dados.serie;
+    } else {
+        document.getElementById('numeroChamada').value = '';
+        document.getElementById('serieInput').value = '';
+    }
+}
+
+alunoSelect.addEventListener('change', preencherDadosAluno);
+preencherDadosAluno();
+
+const dataInput = document.getElementById('dataAtividade');
+if (!dataInput.value) dataInput.value = new Date().toISOString().slice(0, 10);
+
+const questoes = [
+    {
+        tag: "Aula 1 · Ecologia Geral",
+        text: "A Ecologia estuda as relações dos seres vivos entre si e com o ambiente em que vivem. Qual das alternativas descreve corretamente a hierarquia dos níveis de organização ecológica, do mais simples para o mais complexo?",
+        options: [
+            "Bioma → Ecossistema → Comunidade → População → Indivíduo.",
+            "Indivíduo → População → Comunidade → Ecossistema → Bioma.",
+            "População → Indivíduo → Bioma → Comunidade → Ecossistema.",
+            "Comunidade → Bioma → Indivíduo → Ecossistema → População."
+        ],
+        correct: 1
+    },
+    {
+        tag: "Aula 1 · Relações Ecológicas",
+        text: "Em uma relação de mutualismo obrigatório, como a que ocorre entre cupins e os protozoários que habitam seu intestino, o que caracteriza essa interação?",
+        options: [
+            "Apenas uma das espécies é beneficiada, enquanto a outra não sofre efeito algum.",
+            "As duas espécies são prejudicadas, mas dependem uma da outra para sobreviver.",
+            "Ambas as espécies são beneficiadas e necessitam uma da outra para sobreviver.",
+            "Uma espécie se beneficia às custas do prejuízo direto da outra, caracterizando parasitismo."
+        ],
+        correct: 2
+    },
+    {
+        tag: "Aula 1 · Relações Ecológicas",
+        text: "A competição intraespecífica, diferente da interespecífica, ocorre quando indivíduos disputam recursos como alimento, água, luz ou território. O que a define especificamente?",
+        options: [
+            "A disputa envolve exclusivamente indivíduos de espécies diferentes vivendo no mesmo habitat.",
+            "A disputa ocorre entre indivíduos da mesma espécie por recursos limitados do meio.",
+            "É uma relação em que uma espécie se alimenta diretamente da outra.",
+            "Trata-se de uma associação obrigatória e vantajosa entre duas populações distintas."
+        ],
+        correct: 1
+    },
+    {
+        tag: "Aula 2 · Fluxo de Energia",
+        text: "Nas cadeias alimentares, a energia flui dos produtores para os consumidores. Por que, em geral, existem poucos níveis tróficos (raramente mais de 4 ou 5) em uma cadeia alimentar?",
+        options: [
+            "Porque a maior parte da energia se perde na forma de calor a cada transferência entre os níveis tróficos.",
+            "Porque os decompositores impedem a formação de novos níveis tróficos após o quarto nível.",
+            "Porque os produtores limitam artificialmente a quantidade de consumidores primários existentes.",
+            "Porque a energia se conserva integralmente entre os níveis, tornando a cadeia infinita."
+        ],
+        correct: 0
+    },
+    {
+        tag: "Aula 2 · Pirâmides Ecológicas",
+        text: "Em uma pirâmide ecológica de energia, a base é sempre mais larga que o topo. O que essa representação gráfica evidencia sobre o ecossistema?",
+        options: [
+            "Que os decompositores concentram a maior quantidade de energia disponível no sistema.",
+            "Que a quantidade de energia disponível diminui progressivamente dos produtores para os consumidores de níveis superiores.",
+            "Que todos os níveis tróficos possuem exatamente a mesma quantidade de energia disponível.",
+            "Que os consumidores secundários armazenam mais energia do que os produtores primários."
+        ],
+        correct: 1
+    },
+    {
+        tag: "Aula 3 · Ciclos Biogeoquímicos",
+        text: "O ciclo do carbono envolve processos como fotossíntese, respiração e queima de combustíveis fósseis. Qual é o principal papel dos seres fotossintetizantes nesse ciclo?",
+        options: [
+            "Liberar CO₂ para a atmosfera continuamente, sem realizar nenhum processo de fixação de carbono.",
+            "Remover o carbono definitivamente do ciclo, armazenando-o de forma permanente e inacessível.",
+            "Captar o CO₂ atmosférico e convertê-lo em compostos orgânicos através da fotossíntese.",
+            "Atuar exclusivamente como decompositores, devolvendo carbono orgânico ao solo."
+        ],
+        correct: 2
+    },
+    {
+        tag: "Aula 3 · Ciclos Biogeoquímicos",
+        text: "As bactérias fixadoras de nitrogênio, presentes em nódulos nas raízes de leguminosas, desempenham um papel essencial no ciclo do nitrogênio. Qual é a principal função dessas bactérias?",
+        options: [
+            "Converter o nitrogênio gasoso (N₂) da atmosfera em compostos nitrogenados que as plantas conseguem absorver.",
+            "Transformar compostos nitrogenados do solo diretamente em oxigênio atmosférico.",
+            "Impedir que o nitrogênio atmosférico seja utilizado por qualquer organismo do ecossistema.",
+            "Realizar a fotossíntese em conjunto com as raízes das plantas leguminosas."
+        ],
+        correct: 0
+    },
+    {
+        tag: "Aula 4 · Sucessão Ecológica",
+        text: "Após uma erupção vulcânica, uma área de rocha nua começa a ser colonizada por líquens, depois musgos, gramíneas e, ao longo de décadas, árvores. Esse processo é conhecido como:",
+        options: [
+            "Sucessão ecológica secundária, pois parte de um solo já formado anteriormente.",
+            "Sucessão ecológica primária, pois ocorre em um ambiente sem solo previamente formado.",
+            "Extinção em massa, caracterizada pelo desaparecimento total da biodiversidade local.",
+            "Competição interespecífica, decorrente da disputa por espaço entre as espécies pioneiras."
+        ],
+        correct: 1
+    },
+    {
+        tag: "Aula 4 · Biomas Brasileiros",
+        text: "O Cerrado é considerado um dos biomas mais ricos em biodiversidade do planeta, caracterizado por vegetação de troncos retorcidos e raízes profundas. Qual fator ambiental está diretamente relacionado a essas adaptações?",
+        options: [
+            "A ocorrência de estação seca prolongada e solos ácidos, pobres em nutrientes.",
+            "O excesso de chuvas durante todo o ano, sem qualquer período de estiagem.",
+            "As baixas temperaturas constantes, semelhantes às encontradas em regiões polares.",
+            "A ausência total de incidência solar durante praticamente todo o ano."
+        ],
+        correct: 0
+    },
+    {
+        tag: "Aula 5 · Dinâmica de Populações",
+        text: "A capacidade de suporte de um ambiente representa o número máximo de indivíduos de uma população que esse ambiente consegue sustentar de forma sustentável. O que ocorre quando uma população ultrapassa esse limite?",
+        options: [
+            "A população cresce indefinidamente, sem qualquer limitação imposta pelos recursos disponíveis.",
+            "Os recursos se tornam escassos, o que tende a aumentar a mortalidade e reduzir a natalidade, estabilizando a população.",
+            "O ambiente automaticamente amplia sua capacidade de suporte para acomodar todos os indivíduos.",
+            "Ocorre extinção imediata de todas as espécies presentes no mesmo ecossistema."
+        ],
+        correct: 1
+    }
+];
+
+function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    let html = '';
+
+    questoes.forEach((q, idx) => {
+        html += `
+            <div class="question-card" data-qidx="${idx}">
+                <div class="question-header">
+                    <span class="question-number">QUESTÃO ${idx + 1}</span>
+                    <span class="question-tag">${q.tag}</span>
+                </div>
+                <div class="question-body">
+                    <div class="question-text">${q.text}</div>
+                    <div class="alternatives-list">
+                        ${q.options.map((opt, optIdx) => `
+                            <div class="alternative-item" data-q="${idx}" data-val="${optIdx}">
+                                <input type="radio" name="q${idx}" value="${optIdx}" id="q${idx}_opt${optIdx}">
+                                <span class="alternative-text">${String.fromCharCode(65 + optIdx)}. ${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>`;
+    });
+
+    container.innerHTML = html;
+
+    document.querySelectorAll('.alternative-item').forEach(item => {
+        const radio = item.querySelector('input[type="radio"]');
+        item.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'INPUT') radio.checked = true;
+            item.closest('.question-card').querySelectorAll('.alternative-item')
+                .forEach(a => a.classList.remove('selected'));
+            item.classList.add('selected');
+        });
+        radio.addEventListener('change', () => {
+            if (radio.checked) {
+                item.closest('.question-card').querySelectorAll('.alternative-item')
+                    .forEach(a => a.classList.remove('selected'));
+                item.classList.add('selected');
+            }
+        });
+    });
+}
+
+renderQuestions();
+
+let switchCount = 0;
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) switchCount++;
+});
+
+function getRespostas() {
+    return questoes.map((_, i) => {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        return sel ? String.fromCharCode(65 + parseInt(sel.value)) : '';
+    });
+}
+
+function showMessage(message, isSuccess) {
+    const msgDiv = document.getElementById('statusMessage');
+    msgDiv.textContent = message;
+    msgDiv.className = `status-message ${isSuccess ? 'status-success' : 'status-error'}`;
+    setTimeout(() => { msgDiv.className = 'status-message'; }, 6000);
+}
+
+async function enviarRespostas() {
+    const aluno  = alunoSelect.value;
+    const numero = document.getElementById('numeroChamada').value;
+    const serie  = document.getElementById('serieInput').value;
+    const data   = dataInput.value;
+
+    if (!aluno) { showMessage('❌ Selecione o nome do aluno antes de enviar.', false); return; }
+
+    const respostas = getRespostas();
+    const gabarito = questoes.map(q => String.fromCharCode(65 + q.correct));
+    let acertos = 0;
+    respostas.forEach((r, i) => { if (r && r === gabarito[i]) acertos++; });
+
+    const payload = {
+        school: SCHOOL_CODE,
+        studentName: aluno,
+        studentNumber: numero,
+        studentGrade: serie,
+        date: data,
+        switchCount: switchCount
+    };
+    respostas.forEach((r, i) => { payload['q' + (i + 1)] = r; });
+
+    const btn = document.getElementById('enviarBtn');
+    btn.disabled = true;
+    btn.innerHTML = '📤 ENVIANDO... <span class="loading-spinner"></span>';
+
+    try {
+        await fetch(WEB_APP_URL, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        showMessage(`✅ Respostas registradas! ${aluno} (Nº ${numero}) | Acertos: ${acertos}/${questoes.length}`, true);
+    } catch (error) {
+        showMessage('❌ Erro ao enviar. Verifique sua conexão.', false);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '📤 ENVIAR RESPOSTAS';
+    }
+}
+
+document.getElementById('enviarBtn').addEventListener('click', enviarRespostas);
+</script>
+</body>
+</html>
